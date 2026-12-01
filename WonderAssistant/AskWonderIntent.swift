@@ -23,10 +23,11 @@ struct WonderAppShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: AskWonderIntent(),
             phrases: [
-                "Ask Wonder \(\.$question)",
-                "Ask Wonder Assistant \(\.$question)",
-                "Hey Wonder \(\.$question)",
-                "Tell Wonder \(\.$question)"
+                // Xcode 26 rejects a bare “Hey Wonder” phrase: each utterance needs ${applicationName} once.
+                // Siri hears “Ask Wonder Assistant …” because that is the app’s display name.
+                "Ask \(.applicationName) \(\.$question)",
+                "Tell \(.applicationName) \(\.$question)",
+                "Ask \(.applicationName) to \(\.$question)"
             ],
             shortTitle: "Ask Wonder",
             systemImageName: "waveform"
