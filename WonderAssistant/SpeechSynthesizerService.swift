@@ -6,6 +6,8 @@ final class SpeechSynthesizerService: NSObject, AVSpeechSynthesizerDelegate {
     static let shared = SpeechSynthesizerService()
 
     weak var emitter: NativeBridge?
+    var onAndroidEvent: (([String: Any]) -> Void)?
+    var currentUtteranceId: String = ""
 
     private let synth = AVSpeechSynthesizer()
     private var currentText = ""
@@ -19,7 +21,7 @@ final class SpeechSynthesizerService: NSObject, AVSpeechSynthesizerDelegate {
     func speak(text: String, rate: CGFloat, pitch: CGFloat, lang: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            emitter?.emit(["type": "tts.end", "spoke": false])
+            emitAndroid(["type": "tts.end", "spoke": false])
             return
         }
         stop(emitEnd: false)
@@ -60,7 +62,7 @@ final class SpeechSynthesizerService: NSObject, AVSpeechSynthesizerDelegate {
         speaking = false
         currentText = ""
         if emitEnd {
-            emitter?.emit(["type": "tts.end", "spoke": false, "cancelled": true])
+            emitAndroid(["type": "tts.end", "spoke": false, "cancelled": true])
         }
     }
 
@@ -81,26 +83,33 @@ final class SpeechSynthesizerService: NSObject, AVSpeechSynthesizerDelegate {
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
         speaking = true
-        emitter?.emit(["type": "tts.start", "text": utterance.speechString])
+        emitAndroid(["type": "tts.start", "text": utterance.speechString])
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString characterRange: NSRange, utterance: AVSpeechUtterance) {
         let start = characterRange.location
         let end = characterRange.location + characterRange.length
-        emitter?.emit(["type": "tts.word", "start": start, "end": end, "name": "word"])
+        emitAndroid(["type": "tts.word", "start": start, "end": end, "name": "word"])
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         speaking = false
-        emitter?.emit(["type": "tts.end", "spoke": true])
+        emitAndroid(["type": "tts.end", "spoke": true])
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
         speaking = false
-        emitter?.emit(["type": "tts.end", "spoke": false, "cancelled": true])
+        emitAndroid(["type": "tts.end", "spoke": false, "cancelled": true])
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didPause utterance: AVSpeechUtterance) {}
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didContinue utterance: AVSpeechUtterance) {}
+
+    private func emitAndroid(_ event: [String: Any]) {
+        emitter?.emit(event)
+        var ev = event
+        ev["utteranceId"] = currentUtteranceId
+        onAndroidEvent?(ev)
+    }
 }

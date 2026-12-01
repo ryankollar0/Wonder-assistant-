@@ -42,7 +42,7 @@ final class WebContainerViewController: UIViewController, WKUIDelegate, WKNaviga
         let startup = WKUserScript(
             source: """
             window.__WONDER_NATIVE__ = true;
-            window.__WONDER_NATIVE_VERSION__ = "1.0";
+            window.__WONDER_NATIVE_VERSION__ = "1.1";
             """,
             injectionTime: .atDocumentStart,
             forMainFrameOnly: true
@@ -72,9 +72,7 @@ final class WebContainerViewController: UIViewController, WKUIDelegate, WKNaviga
         view.addSubview(wv)
         webView = wv
         bridge.webView = wv
-        NotificationService.shared.emitter = bridge
-        SpeechRecognizerService.shared.emitter = bridge
-        SpeechSynthesizerService.shared.emitter = bridge
+        PilotNativeHost.shared.attach(webView: wv, presenter: self)
     }
 
     private func loadBundledApp() {
@@ -179,6 +177,10 @@ final class WebContainerViewController: UIViewController, WKUIDelegate, WKNaviga
         initiatedByFrame frame: WKFrameInfo,
         completionHandler: @escaping (String?) -> Void
     ) {
+        if defaultText == "wonder-native" {
+            completionHandler(PilotNativeHost.shared.handle(prompt))
+            return
+        }
         let alert = UIAlertController(title: "Wonder Assistant", message: prompt, preferredStyle: .alert)
         alert.addTextField { $0.text = defaultText }
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(nil) })

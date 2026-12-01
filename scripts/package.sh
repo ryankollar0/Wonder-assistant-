@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT_DIR="$ROOT/publish"
-OUT="$OUT_DIR/wonder-ios-native-src.zip"
+OUT="$OUT_DIR/wonder-ios-native-1.1-src.zip"
 python3 - "$ROOT" "$OUT" << 'PY'
 import fnmatch, hashlib, sys, zipfile
 from pathlib import Path
@@ -61,8 +61,8 @@ with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.write(p, arcname=str(arc))
 
 digest = hashlib.sha256(out.read_bytes()).hexdigest()
-(out.parent / "wonder-ios-native-src.zip.sha256").write_text(f"{digest}  wonder-ios-native-src.zip\n")
-print(f"{digest}  wonder-ios-native-src.zip")
+(out.parent / "wonder-ios-native-1.1-src.zip.sha256").write_text(f"{digest}  wonder-ios-native-1.1-src.zip\n")
+print(f"{digest}  wonder-ios-native-1.1-src.zip")
 print(f"size: {out.stat().st_size} bytes")
 print(f"files: {len(kept)}")
 PY

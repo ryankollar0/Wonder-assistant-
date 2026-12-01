@@ -78,6 +78,22 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSContactsUsageDescription</key>
+	<string>Wonder Assistant looks up contacts when you ask it to call, text, or find someone.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Wonder Assistant can add events to your calendar when you ask it to.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Wonder Assistant can add events to your calendar when you ask it to.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Wonder Assistant can create reminders when you ask it to remember something at a time.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Wonder Assistant can create reminders when you ask it to remember something at a time.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Wonder Assistant uses your photos when you ask it to look at a picture or set a background.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Wonder Assistant may save a photo you asked it to take.</string>
+	<key>NSSiriUsageDescription</key>
+	<string>Wonder Assistant can answer when you say “Hey Siri, ask Wonder …”.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 </dict>

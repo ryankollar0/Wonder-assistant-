@@ -1,4 +1,22 @@
-# Wonder Assistant for iPhone 1.0
+# Wonder Assistant for iPhone 1.1
+
+Native iPhone app (WKWebView shell around the **Android 2.13** web UI). This IPA is **unsigned**. Install it with a **free Apple ID** using [AltStore](https://altstore.io/) or [Sideloadly](https://sideloadly.io/). Those tools sign it on your computer.
+
+See `docs/SIDELOAD.md` for step-by-step install and the 7-day refresh. See `PARITY.md` for the feature-by-feature matrix.
+
+## What’s in this build
+
+- Same screens, colors, face, wording, and tabs as Android Wonder Assistant 2.13 (`monitor`, `controls`, `voice`, `assistant`, `autopilot`, `setup`)
+- Native `PilotNative` prompt-bridge: calls, SMS, email, maps, URLs, contacts (`CNContactStore`), calendar and reminders (`EventKit`), alarms and timers (local notifications), camera/photo for vision, flashlight (`AVCaptureDevice` torch), battery and device info, clipboard, volume hint
+- Shortcuts hand-off (`shortcuts://run-shortcut?name=`) as the closest stand-in for settings toggles
+- Siri App Intent: **Hey Siri, ask Wonder …** as the wake-word substitute
+- Cloud providers including xAI Grok, OpenAI, Anthropic Claude, Gemini, OpenRouter, and a custom OpenAI-compatible endpoint. Keys live in the Keychain only. No API key is shipped
+- Offline model catalog matches Android (Qwen3 1.7B / 4B, Qwen2.5 1.5B / 0.5B, SmolVLM2 256M) with resume and sha256-checked downloads. On-device generate still needs a Mac-linked llama.cpp engine; until then the app stays on the JS brain and optional cloud
+- Honest in-app “On this iPhone” card for things Apple forbids (other apps, system settings, notification shade, always-on wake word). No broken buttons
+- Bundle id `com.kollar.wonderassistant`, version **1.1**, build **2**, minimum iOS 16
+- GitHub Actions produces `WonderAssistant-1.1-unsigned.ipa` and tags `ios-v1.1`, with packaging checks (bundle id, `WebApp/index.html`, `Assets.car`) and tag recreate
+
+# Wonder Assistant for iPhone 1.0 (previous)
 
 Native iPhone app (WKWebView shell around the 1.1 web app). This IPA is **unsigned**. Install it with a **free Apple ID** using [AltStore](https://altstore.io/) or [Sideloadly](https://sideloadly.io/). Those tools sign it on your computer.
 

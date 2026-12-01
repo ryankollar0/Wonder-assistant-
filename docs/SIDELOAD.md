@@ -4,7 +4,7 @@ Apple will not let a website install a real iPhone app the way Android installs 
 
 You need a computer (Mac, Windows, or Linux for AltStore) and the iPhone on the same Wi-Fi, or a USB cable.
 
-The IPA from GitHub Actions is `WonderAssistant-1.0-unsigned.ipa`. Download it from the Actions artifact or from the `ios-v1.0` release.
+The IPA from GitHub Actions is `WonderAssistant-1.1-unsigned.ipa`. Download it from the Actions artifact or from the `ios-v1.1` release.
 
 ## Before you start (iOS 16+)
 
@@ -16,7 +16,7 @@ The IPA from GitHub Actions is `WonderAssistant-1.0-unsigned.ipa`. Download it f
 1. On a computer, install [AltServer](https://altstore.io/) and follow its setup (Mail plugin on a Mac, or the AltServer app on Windows).
 2. Connect the iPhone, or join the same Wi-Fi and leave AltServer running.
 3. Install **AltStore** onto the iPhone from AltServer (the menu on the computer: Install AltStore).
-4. On the iPhone, open AltStore, sign in with your free Apple ID, then use **My Apps → +** (or open the IPA with AltStore / Share it in) and pick `WonderAssistant-1.0-unsigned.ipa`.
+4. On the iPhone, open AltStore, sign in with your free Apple ID, then use **My Apps → +** (or open the IPA with AltStore / Share it in) and pick `WonderAssistant-1.1-unsigned.ipa`.
 5. If iPhone says the developer is untrusted: **Settings → General → VPN & Device Management** (or Device Management) → your Apple ID → **Trust**.
 6. Open **Wonder Assistant**.
 
@@ -26,7 +26,7 @@ Keep AltServer running on a computer you use often. AltStore can refresh the app
 
 1. Install [Sideloadly](https://sideloadly.io/) on a Mac or Windows PC.
 2. Connect the iPhone with a cable and trust the computer if asked.
-3. Drag `WonderAssistant-1.0-unsigned.ipa` into Sideloadly.
+3. Drag `WonderAssistant-1.1-unsigned.ipa` into Sideloadly.
 4. Enter your free Apple ID and start the sideload. Sideloadly signs the app and installs it.
 5. Trust the developer as in step 5 above if iPhone asks.
 6. Open **Wonder Assistant**.

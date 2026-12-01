@@ -295,81 +295,7 @@ html[data-bg]:not([data-bg=solid]) .top .sub{color:var(--onmut)}
 .mlRule{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.mlRule button{padding:2px 8px}
 /* 2.8: cards scrolled to (Battery card, help links) stop below the sticky header instead of under it */
 html{scroll-padding-top:84px}.card,[id]{scroll-margin-top:84px}
-.memRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(127,127,127,.18)}.memRow span{flex:1;min-width:0;overflow-wrap:anywhere}.memRow .btn{flex:none;padding:4px 10px;min-height:32px}#cloudCard input{width:100%;margin:4px 0;box-sizing:border-box}
-
-/* ===== Wonder Assistant iOS PWA additions ===== */
-html{padding:env(safe-area-inset-top) 0 0;height:100%;}
-body{min-height:100%;padding-bottom:env(safe-area-inset-bottom)}
-.top{padding-top:calc(10px + env(safe-area-inset-top))}
-main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
-.tabs{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-
-.mic.convo{box-shadow:0 10px 50px #22d3ee88,inset 0 -6px 18px #0004}
-.mic.follow{background:radial-gradient(circle at 35% 30%,#67e8f9,#0284c7 55%,#1d4ed8)}
-.mic.wake:after{content:"Tap to talk — iPhone has no always-on wake word"}
-.convstate{min-height:22px;font-size:13px;color:var(--acc);margin-top:6px}
-.convstate.off{color:var(--mut)}
-
-.banner{background:linear-gradient(135deg,#1e3a8a,#4c1d95);border:1px solid #6366f1;border-radius:16px;padding:12px 14px;margin:8px 0 4px;font-size:13.5px;line-height:1.45;color:#e0e7ff}
-.banner b{display:block;font-size:14px;margin-bottom:4px}
-.banner .row2{margin-top:8px}
-
-.limits li{margin:0 0 8px;color:#c9d4ee;line-height:1.45;font-size:13.5px}
-.limits b{color:#fff}
-
-#cloudCard input,#cloudCard select,.fldin{
-  width:100%;margin:4px 0;box-sizing:border-box;
-  background:var(--card2);color:var(--txt);border:1px solid var(--line);
-  border-radius:10px;padding:10px;font:inherit
-}
-label.fld{display:block;font-size:12px;color:var(--mut);margin:8px 0 2px}
-
-.camwrap{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3;margin:8px 0}
-.camwrap video,.camwrap img{width:100%;height:100%;object-fit:cover;display:block}
-.camwrap .camoff{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);padding:16px;text-align:center}
-
-.itemrow{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid #1f2a40;font-size:14px}
-.itemrow .body{flex:1;min-width:0;overflow-wrap:anywhere}
-.itemrow small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
-.itemrow .btn{flex:none;padding:4px 10px;min-height:32px}
-.itemrow.done .body{text-decoration:line-through;color:var(--mut)}
-.empty{color:var(--mut);font-size:13px;padding:6px 0}
-
-.stream .cursor{display:inline-block;width:8px;height:1em;background:var(--acc);margin-left:2px;vertical-align:-2px;animation:blink 1s step-end infinite}
-@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.stream .cursor{animation:none}}
-
-.install ol{margin:6px 0 0 18px;padding:0;color:#c9d4ee;font-size:13.5px;line-height:1.5}
-.standalone .install-banner{display:none}
-
-.sheet{position:fixed;inset:0;background:#000a;z-index:25;display:grid;align-items:end;padding:12px}
-.sheet .box{background:#151d2e;border:1px solid #2f3d5f;border-radius:20px 20px 12px 12px;padding:16px;max-height:90vh;overflow:auto}
-
-.statusdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--mut);vertical-align:middle}
-.statusdot.on{background:var(--ok);box-shadow:0 0 8px #34d399}
-.statusdot.warn{background:var(--warn)}
-
-.chips button:active,.btn:active{transform:scale(.98)}
-.faceWrap{display:flex;justify-content:center}
-.faceWrap .face{width:200px;height:170px;max-width:70vw}
-.faceSmall .face{width:120px;height:102px}
-
-/* light theme already in Android CSS; keep inputs readable */
-[data-theme=light] #cloudCard input,[data-theme=light] #cloudCard select,[data-theme=light] .fldin{background:var(--card2);color:var(--txt)}
-[data-theme=light] .banner{background:linear-gradient(135deg,#dbeafe,#ede9fe);border-color:#a5b4fc;color:#1e1b4b}
-[data-theme=light] .banner b,[data-theme=light] .limits b{color:#111827}
-[data-theme=light] .limits li,[data-theme=light] .install ol{color:#334155}
-[data-theme=light] .sheet .box{background:#f8fafc;border-color:#cbd5e1}
-
-/* Short iPhone screens: keep the type box above the tab bar */
-@media (max-height: 800px){
-  .banner.install-banner{font-size:13px;padding:10px 12px;margin:4px 0}
-  .voicehero.hasface .faceWrap:not(.hidden) .face{width:140px;height:119px}
-  .voicehero.hasface .faceWrap:not(.hidden)~.mic{width:84px;height:84px;margin:6px auto}
-  .live{min-height:28px;font-size:16px;padding:2px 12px}
-  .typebox{margin:8px 4px 0}
-}
-/* 1.1: shared polish with Android 2.13 (same tokens, intro card, advanced section, empty states, focus rings, small screens) */
+.memRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(127,127,127,.18)}.memRow span{flex:1;min-width:0;overflow-wrap:anywhere}.memRow .btn{flex:none;padding:4px 10px;min-height:32px}#cloudCard input:not([type=checkbox]),#cloudCard select{width:100%;margin:4px 0;box-sizing:border-box;min-height:40px}
 /* 2.13 polish: first-run AI card, advanced section, empty states, focus rings, small screens (same tokens as the iPhone app) */
 .card.intro{border-color:#3b4a75;background:linear-gradient(180deg,#17204a,#111725)}
 .introList{list-style:none;margin:4px 0 10px;padding:0;display:flex;flex-direction:column;gap:9px}
@@ -385,17 +311,4 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 [data-theme=light] .card.intro{background:linear-gradient(180deg,#eef2ff,#fff);border-color:#c7d2fe}
 [data-theme=light] details.adv>summary{color:#334155}
 .bad{color:var(--bad)}small.bad{display:block;margin:4px 0}
-/* 1.1: answers with sources + reasoning fold-out */
-.extras{margin-top:8px;display:flex;flex-direction:column;gap:6px}
-.srcs{display:flex;flex-direction:column;gap:4px}
-.srcs a{color:var(--acc);text-decoration:none;font-size:13px;line-height:1.35;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card2);min-height:36px;display:block}
-.srcs a small{color:var(--mut);margin-left:4px}
-details.why{border:1px dashed var(--line);border-radius:10px;padding:4px 8px;font-size:13px}
-details.why>summary{cursor:pointer;color:var(--mut);min-height:32px;display:flex;align-items:center}
-details.why p{margin:6px 0;white-space:pre-wrap;color:var(--txt)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* 1.1: WebKit drew the dark-theme selects with a light native background and light text (unreadable): draw them ourselves */
-select{-webkit-appearance:none;appearance:none;background-color:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 34px 9px 10px;min-height:40px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238d9ab8' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
-[data-theme=light] select{background-color:#fff;color:var(--txt)}
-#cloudCard select,select.fldin{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238d9ab8' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}

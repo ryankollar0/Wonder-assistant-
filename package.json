@@ -1,12 +1,12 @@
 {
   "name": "wonder-assistant-ios-native",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Wonder Assistant native iPhone app — Playwright tests for the bundled web layer, plus tooling. The Xcode project is generated from project.yml.",
+  "description": "Wonder Assistant native iPhone app 1.1 (Android 2.13 parity) \u2014 Playwright tests for the bundled web layer, plus tooling. The Xcode project is generated from project.yml.",
   "scripts": {
     "test": "playwright test",
     "serve": "python3 -m http.server 4175 --directory WonderAssistant/WebApp",
-    "lint": "bash scripts/lint.sh",
+    "lint": "bash scripts/lint.sh && node test/parity-static.js",
     "sync-webapp": "bash scripts/sync-webapp.sh",
     "icons": "python3 scripts/generate-icons.py",
     "package": "bash scripts/package.sh"

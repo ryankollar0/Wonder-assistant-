@@ -49,6 +49,11 @@ for rel in ["WonderAssistant/Info.plist", "WonderAssistant/PrivacyInfo.xcprivacy
             "NSMicrophoneUsageDescription",
             "NSSpeechRecognitionUsageDescription",
             "NSCameraUsageDescription",
+            "NSContactsUsageDescription",
+            "NSCalendarsUsageDescription",
+            "NSRemindersUsageDescription",
+            "NSPhotoLibraryUsageDescription",
+            "NSSiriUsageDescription",
         ]:
             if key not in data:
                 fail(f"Info.plist missing {key}")
@@ -94,7 +99,7 @@ if yaml is not None:
 json_files = list((root / "WonderAssistant/Assets.xcassets").rglob("Contents.json"))
 json_files += [
     root / "package.json",
-    root / "WonderAssistant/WebApp/version.json",
+    root / "WonderAssistant/WebApp/ios-version.json",
 ]
 for p in json_files:
     try:
@@ -124,16 +129,25 @@ if mk.is_file():
     except ImportError:
         ok("icon-1024 exists (PIL not installed, pixels not inspected)")
 
-# Web layer
+# Web layer (Android 2.13 assets + iOS prompt bridge)
 index = (root / "WonderAssistant/WebApp/index.html").read_text()
-if "js/native-bridge.js" not in index:
-    fail("WebApp/index.html does not include native-bridge.js")
+if "ios-bridge.js" not in index:
+    fail("WebApp/index.html does not include ios-bridge.js")
 else:
-    ok("index.html includes native-bridge.js")
-if not (root / "WonderAssistant/WebApp/js/app.js").is_file():
-    fail("bundled app.js missing")
-if not (root / "WonderAssistant/WebApp/js/native-bridge.js").is_file():
-    fail("bundled native-bridge.js missing")
+    ok("index.html includes ios-bridge.js")
+for rel in [
+    "WonderAssistant/WebApp/app.js",
+    "WonderAssistant/WebApp/ios-bridge.js",
+    "WonderAssistant/WebApp/style.css",
+    "WonderAssistant/WebApp/brain.js",
+    "WonderAssistant/WebApp/assistant.js",
+    "WonderAssistant/WebApp/mock.js",
+    "WonderAssistant/WebApp/vaultls.js",
+]:
+    if not (root / rel).is_file():
+        fail(f"bundled {rel} missing")
+if (root / "WonderAssistant/WebApp/appshell/shell.apk").is_file():
+    fail("Android shell.apk must not be bundled")
 
 # Swift: balanced delimiters, no secrets
 def balanced(text, path):
@@ -230,16 +244,32 @@ required_swift = [
     "NotificationService.swift",
     "HapticService.swift",
     "LinkOpener.swift",
+    "PilotNativeHost.swift",
+    "KeychainVault.swift",
+    "ContactsService.swift",
+    "EventKitService.swift",
+    "FlashlightService.swift",
+    "ClipboardService.swift",
+    "DeviceInfoService.swift",
+    "ModelDownloadService.swift",
+    "CloudAIService.swift",
+    "AskWonderIntent.swift",
 ]
 for name in required_swift:
     if not (root / "WonderAssistant" / name).is_file():
         fail(f"missing {name}")
 
 workflow = (root / ".github/workflows/build-ipa.yml").read_text()
-for needle in ["WonderAssistant-1.0-unsigned.ipa", "ios-v1.0", "CODE_SIGNING_ALLOWED=NO", "xcodegen", "macos-latest"]:
+for needle in ["WonderAssistant-1.1-unsigned.ipa", "ios-v1.1", "CODE_SIGNING_ALLOWED=NO", "xcodegen", "macos-latest", "WebApp/index.html", "Assets.car", "com.kollar.wonderassistant"]:
     if needle not in workflow:
         fail(f"workflow missing {needle!r}")
-ok("workflow mentions unsigned IPA, ios-v1.0, xcodegen")
+ok("workflow mentions unsigned IPA, ios-v1.1, packaging checks, xcodegen")
+
+proj_text = (root / "project.yml").read_text()
+if 'MARKETING_VERSION: "1.1"' not in proj_text or "CURRENT_PROJECT_VERSION: 2" not in proj_text:
+    fail("project.yml is not version 1.1 / build 2")
+else:
+    ok("project.yml version 1.1 build 2")
 
 if errors:
     print(f"\n{len(errors)} lint error(s)")
@@ -258,7 +288,7 @@ if command -v node >/dev/null 2>&1; then
     else
       fail "node --check $f"
     fi
-  done < <(find WonderAssistant/WebApp/js -name '*.js' | sort)
+  done < <(find WonderAssistant/WebApp -name '*.js' | sort)
 else
   say "SKIP: node is not installed, JS syntax not checked with node --check"
 fi

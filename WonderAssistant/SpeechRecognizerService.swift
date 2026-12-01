@@ -7,6 +7,7 @@ final class SpeechRecognizerService: NSObject, SFSpeechRecognizerDelegate {
     static let shared = SpeechRecognizerService()
 
     weak var emitter: NativeBridge?
+    var onAndroidEvent: (([String: Any]) -> Void)?
 
     private var recognizer: SFSpeechRecognizer?
     private var request: SFSpeechAudioBufferRecognitionRequest?
@@ -177,6 +178,7 @@ final class SpeechRecognizerService: NSObject, SFSpeechRecognizerDelegate {
 
     private func emit(_ event: [String: Any]) {
         emitter?.emit(event)
+        onAndroidEvent?(event)
     }
 
     func speechRecognizer(_ speechRecognizer: SFSpeechRecognizer, availabilityDidChange available: Bool) {

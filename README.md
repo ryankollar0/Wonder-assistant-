@@ -1,20 +1,20 @@
 # Wonder Assistant for iPhone (native app)
 
-A real iPhone app you install with a **free Apple ID** using AltStore or Sideloadly. It is a WKWebView shell around the Wonder Assistant iPhone web app (layer 1.1), plus native speech, talk-back, haptics, local notifications, and URL hand-offs.
+A real iPhone app you install with a **free Apple ID** using AltStore or Sideloadly. Version **1.1** is a WKWebView shell around the **Android 2.13** Wonder Assistant UI, plus a native `PilotNative` bridge (speech, talk-back, contacts, calendar, flashlight, clipboard, camera, cloud keys in the Keychain, sha-checked offline model downloads, Siri “ask Wonder”, local notifications, and URL / Shortcuts hand-offs).
 
 - **Bundle id:** `com.kollar.wonderassistant`
 - **Display name:** Wonder Assistant
-- **Version:** 1.0 (first native IPA). Bundled web layer: 1.1
+- **Version:** 1.1 (build 2). Android parity: 2.13 (versionCode 24)
 - **Minimum iOS:** 16
 - **Suggested GitHub repo for the Mac cloud build:** `ryankollar0/wonder-assistant-ios`
 
-This tree is self-contained. It does **not** change the Android app, the Safari Home Screen web app source in `/workspace/wonder-ios`, or the Fourfold Fury repo.
+The feature-by-feature matrix versus Android 2.13 is in **[PARITY.md](PARITY.md)**. This tree is self-contained. It does **not** change the Android app, the Safari Home Screen web app source in `/workspace/wonder-ios`, or the Fourfold Fury repo.
 
 ## What is native vs web
 
 The UI, conversation brain, encrypted memory, and optional cloud AI (your own key) are the existing web app, bundled offline under `WonderAssistant/WebApp/`.
 
-When the page runs inside this app, `js/native-bridge.js` talks to a Swift message handler named `wonder`:
+When the page runs inside this app, `ios-bridge.js` talks to Swift through a synchronous `prompt(..., 'wonder-native')` bridge (the same `PilotNative` API the Android WebView uses). A short “On this iPhone” card in Setup explains Apple limits honestly.
 
 | Feature | Native API | Why |
 |---|---|---|
@@ -30,7 +30,7 @@ No API key is shipped. If you add a cloud key, it stays encrypted on the device 
 
 ## Install on an iPhone
 
-1. Have GitHub Actions (`.github/workflows/build-ipa.yml`) build `WonderAssistant-1.0-unsigned.ipa` on `macos-latest`, or build it yourself on a Mac (below).
+1. Have GitHub Actions (`.github/workflows/build-ipa.yml`) build `WonderAssistant-1.1-unsigned.ipa` on `macos-latest`, or build it yourself on a Mac (below).
 2. Sideload that IPA with a free Apple ID. Step-by-step: **[docs/SIDELOAD.md](docs/SIDELOAD.md)**.
 3. Refresh the signing at least every **7 days**.
 
@@ -45,7 +45,7 @@ xcodebuild -project WonderAssistant.xcodeproj -scheme WonderAssistant \
   -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
   -derivedDataPath build/DerivedData \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
-# then zip Payload/Wonder Assistant.app as WonderAssistant-1.0-unsigned.ipa
+# then zip Payload/Wonder Assistant.app as WonderAssistant-1.1-unsigned.ipa
 ```
 
 Do not add a signing certificate or provisioning profile to this repo.

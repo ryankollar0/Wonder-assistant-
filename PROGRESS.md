@@ -1,37 +1,24 @@
-# Wonder Assistant iOS native — progress
+# Wonder Assistant iOS native 1.1 — progress
 
-Started: 2026-12-01 06:15 America/New_York
-Finished: 2026-12-01 06:24 America/New_York
+Started: 2026-12-01 11:54 America/New_York
+Updated: 2026-12-01 12:05 America/New_York
 
 ## Goal
-Native iOS app (WKWebView shell) of Wonder Assistant for sideloading with a free Apple ID (AltStore / Sideloadly). Bundle id `com.kollar.wonderassistant`, display name Wonder Assistant, minimum iOS 16. Do not push, and do not touch `-Fourfold-fury`.
+Make the native iOS app match Android Wonder Assistant 2.13 feature-for-feature where iOS allows. Bump to 1.1 / build 2. Do not push.
 
 ## Status
-- [x] Inspected `/workspace/wonder-ios` (web app 1.1)
-- [x] Scaffold `/workspace/wonder-ios-native` (XcodeGen `project.yml`, Swift sources, Info.plist)
-- [x] Copy web app into `WonderAssistant/WebApp` + `js/native-bridge.js`
-- [x] App icons from existing 512px icon (full-bleed RGB, all required sizes including 1024)
-- [x] Native bridges: speech in (SFSpeechRecognizer), TTS (AVSpeechSynthesizer), haptics, local notifications, tel/sms/maps/mailto/shortcuts URLs
-- [x] GitHub Actions workflow: unsigned IPA + release `ios-v1.0`
-- [x] Lint on Linux; Playwright WebKit tests 21/21 passed (16 existing PWA tests + 5 native-bridge tests)
-- [x] Zip: `publish/wonder-ios-native-src.zip` (no keys/secrets)
+- [x] Synced Swift/workflow fixes from ryankollar0/Wonder-assistant- @ 3c13264 (Float speech rate, allowBluetoothHFP, project.yml resource sources, workflow packaging checks and tag recreate)
+- [x] Write PARITY.md against Android 2.13
+- [x] Reuse Android web assets so the UI matches (47 files, no apk/kws; ios-bridge.js first)
+- [x] Native PilotNative prompt-bridge + Keychain vault + device/contacts/calendar/flashlight/clipboard/camera/cloud/models/App Intents
+- [x] Friendly substitutions for iOS-forbidden features (`#iosLimitsCard`, honest update/wake/ability states)
+- [x] Bump to 1.1, workflow tag ios-v1.1, IPA WonderAssistant-1.1-unsigned.ipa
+- [x] Tests + lint (Playwright WebKit 9/9, parity-static 13/13, lint ok including node --check and plist/yaml/json)
+- [x] Zip publish/wonder-ios-native-1.1-src.zip
 
-## Results
-- Zip: `/workspace/wonder-ios-native/publish/wonder-ios-native-src.zip`
-- sha256: see publish/wonder-ios-native-src.zip.sha256 (recomputed by scripts/package.sh)
-- Suggested GitHub repo for the cloud Mac build: `ryankollar0/wonder-assistant-ios`
-- Native app version **1.0**; bundled web layer **1.1**
+## Notes
+- Android 2.13 lives in /workspace/phonepilot, versionCode 24
+- Never ship an API key. Sealed keys go in the Keychain.
+- llama.cpp inference: sha-checked downloads in 1.1; on-device generate documented as Mac-build follow-up (engine: pending-llamacpp)
 - Nothing was pushed. Fourfold Fury was not touched.
-
-## Verified on Linux
-- Info.plist / PrivacyInfo / YAML / JSON / icon-1024 RGB / node --check on all bundled JS / Swift delimiter balance
-- Playwright WebKit: 21 passed
-
-## Could not verify without a Mac
-- `xcodegen generate` and `xcodebuild` (no Xcode / iOS SDK here)
-- Signing-free archive → `WonderAssistant-1.0-unsigned.ipa`
-- Actual install via AltStore or Sideloadly, mic/speech permission prompts, on-device speech quality, local notifications while backgrounded, and `tel:` / `maps:` hand-off on a real iPhone
-- `swiftc` is not installed; Swift was brace-checked only (UIKit would not typecheck on Linux anyway)
-
-## Sideload reminder
-Free Apple ID signing expires every 7 days. See `docs/SIDELOAD.md`.
+- Needs a Mac: xcodegen + xcodebuild unsigned IPA, real-device permission prompts, linking llama.cpp if on-device generate is wanted, App Intent phrase syntax check on Xcode
