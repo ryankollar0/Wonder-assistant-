@@ -32,16 +32,21 @@ targets:
     type: application
     platform: iOS
     deploymentTarget: "16.0"
+    # `resources:` is not a target key in XcodeGen 2.48 (unknown keys are ignored),
+    # so the web app, icon catalog, and privacy manifest must be sources.
     sources:
       - path: WonderAssistant
         excludes:
           - "Info.plist"
+          - "WebApp"
           - "WebApp/**"
+          - "Assets.xcassets"
           - "Assets.xcassets/**"
           - "PrivacyInfo.xcprivacy"
-    resources:
       - path: WonderAssistant/Assets.xcassets
+        buildPhase: resources
       - path: WonderAssistant/PrivacyInfo.xcprivacy
+        buildPhase: resources
       - path: WonderAssistant/WebApp
         type: folder
         buildPhase: resources
