@@ -170,7 +170,7 @@ final class SpeechRecognizerService: NSObject, SFSpeechRecognizerDelegate {
         try session.setCategory(
             .playAndRecord,
             mode: .measurement,
-            options: [.defaultToSpeaker, .allowBluetooth, .allowBluetoothA2DP, .duckOthers]
+            options: [.defaultToSpeaker, .allowBluetoothHFP, .allowBluetoothA2DP, .duckOthers]
         )
         try session.setActive(true, options: .notifyOthersOnDeactivation)
     }

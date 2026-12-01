@@ -31,7 +31,7 @@ final class SpeechSynthesizerService: NSObject, AVSpeechSynthesizerDelegate {
             try session.setCategory(
                 .playAndRecord,
                 mode: .spokenAudio,
-                options: [.defaultToSpeaker, .allowBluetooth, .allowBluetoothA2DP, .duckOthers]
+                options: [.defaultToSpeaker, .allowBluetoothHFP, .allowBluetoothA2DP, .duckOthers]
             )
             try session.setActive(true, options: [])
         } catch {
@@ -42,7 +42,7 @@ final class SpeechSynthesizerService: NSObject, AVSpeechSynthesizerDelegate {
         utterance.voice = pickVoice(lang: lang.isEmpty ? "en-US" : lang)
         // AVSpeechUtterance default rate is 0.5; the web layer uses ~1.02 relative to SpeechSynthesis.
         let webRate = max(0.5, min(2.0, rate))
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * webRate
+        utterance.rate = Float(AVSpeechUtteranceDefaultSpeechRate) * Float(webRate)
         utterance.pitchMultiplier = Float(max(0.5, min(2.0, pitch)))
         utterance.preUtteranceDelay = 0
         utterance.postUtteranceDelay = 0
