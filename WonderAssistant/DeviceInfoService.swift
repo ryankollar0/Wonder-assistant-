@@ -42,7 +42,7 @@ final class DeviceInfoService {
             "network": net, "device": dev, "controls": ctl, "grants": grants,
             "platform": "ios"
         ]
-        return stringify(root)
+        return Self.stringify(root)
     }
 
     func battery() -> [String: Any] {

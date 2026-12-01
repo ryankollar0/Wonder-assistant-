@@ -7,8 +7,9 @@ final class ModelDownloadService: NSObject, URLSessionDownloadDelegate {
     static let shared = ModelDownloadService()
 
     struct Model {
-        let id, name, url, sha256, note, kind, companion: String
+        let id, name, url: String
         let bytes: Int64
+        let sha256, note, kind, companion: String
     }
 
     static let catalog: [Model] = [
