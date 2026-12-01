@@ -1,0 +1,47 @@
+# Generated / build
+WonderAssistant.xcodeproj/
+WonderAssistant.xcworkspace/
+DerivedData/
+build/
+Payload/
+*.ipa
+*.dSYM
+*.xcarchive
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+
+# Node / tests
+node_modules/
+test-results/
+playwright-report/
+playwright/.cache/
+shots/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Secrets — never ship these
+keys/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.cer
+*.cert
+*.mobileprovision
+*.provisionprofile
+*.pem
+*.key
+.env
+.env.*
+secrets/
+api-keys*
+*secret*
+
+.lint-venv/
+.venv/
