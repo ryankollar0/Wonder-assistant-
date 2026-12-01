@@ -32,6 +32,9 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
+      - name: Fetch llama.cpp xcframework
+        run: bash scripts/fetch-llama.sh
+
       - name: Generate the Xcode project
         run: xcodegen generate
 

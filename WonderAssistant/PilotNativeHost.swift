@@ -215,9 +215,18 @@ final class PilotNativeHost: NSObject, UIImagePickerControllerDelegate, UINaviga
             return ModelDownloadService.shared.delete(str(args, 0))
         case "llmActive", "llmAdopt":
             ModelDownloadService.shared.setActive(str(args, 0)); return NSNull()
-        case "llmBusy": return false
-        case "llmGenerate", "llmStop", "llmVision":
-            emit("llm", DeviceInfoService.stringify(["type": "error", "id": str(args, 0), "msg": "The model file is downloaded and checked, but running it on this iPhone needs the Mac build with llama.cpp. I’ll use my on-device brain, or your cloud key if you added one."]))
+        case "llmBusy": return LlamaEngine.shared.busy
+        case "llmGenerate":
+            LlamaEngine.shared.generate(id: str(args, 0), messagesJSON: str(args, 1, "[]"), maxTokens: int(args, 2, 256), temperature: double(args, 3, 0.6))
+            return NSNull()
+        case "llmStop":
+            LlamaEngine.shared.stop()
+            return NSNull()
+        case "llmVision":
+            emit("llm", DeviceInfoService.stringify([
+                "type": "error", "id": str(args, 0), "error": "load_failed",
+                "msg": "Offline vision isn't available on this iPhone yet. Qwen3 text models run on the device."
+            ]))
             return NSNull()
 
         case "neuralState": return "{\"models\":[]}"
@@ -458,6 +467,14 @@ final class PilotNativeHost: NSObject, UIImagePickerControllerDelegate, UINaviga
         if let n = a[i] as? Double { return Int(n) }
         if let n = a[i] as? NSNumber { return n.intValue }
         if let s = a[i] as? String, let n = Int(s) { return n }
+        return d
+    }
+    private func double(_ a: [Any], _ i: Int, _ d: Double) -> Double {
+        guard i < a.count else { return d }
+        if let n = a[i] as? Double { return n }
+        if let n = a[i] as? Int { return Double(n) }
+        if let n = a[i] as? NSNumber { return n.doubleValue }
+        if let s = a[i] as? String, let n = Double(s) { return n }
         return d
     }
     private func bool(_ a: [Any], _ i: Int) -> Bool {

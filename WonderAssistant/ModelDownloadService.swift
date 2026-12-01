@@ -2,7 +2,7 @@ import Foundation
 import CryptoKit
 
 /// Sha-checked Hugging Face downloads of the same GGUF catalog as Android 2.13.
-/// Running a model needs llama.cpp linked on the Mac build; this service always does catalog, resume, verify and delete.
+/// Chat GGUF files are run by the linked llama.cpp engine. This service does catalog, resume, verify and delete.
 final class ModelDownloadService: NSObject, URLSessionDownloadDelegate {
     static let shared = ModelDownloadService()
 
@@ -88,8 +88,12 @@ final class ModelDownloadService: NSObject, URLSessionDownloadDelegate {
             }
             if m.id == activeId { row["active"] = true }
             if isPresent(m.id) {
-                row["engine"] = "pending-llamacpp"
-                row["engineNote"] = "The file is downloaded and sha256-checked. Running it on this iPhone needs the Mac build with llama.cpp. Until then I use my on-device brain, or a cloud key if you added one."
+                if m.kind == "chat" {
+                    row["engine"] = "llama.cpp"
+                } else {
+                    row["engine"] = "pending-llamacpp"
+                    row["engineNote"] = "Text models run on this iPhone with llama.cpp. Offline vision still needs a cloud key."
+                }
             }
             models.append(row)
         }
@@ -99,8 +103,9 @@ final class ModelDownloadService: NSObject, URLSessionDownloadDelegate {
             "recommended": recommended,
             "ram": ram,
             "busy": !tasks.isEmpty,
-            "engine": "pending-llamacpp",
-            "inferReady": false
+            "engine": "llama.cpp",
+            "lib": true,
+            "inferReady": true
         ]
         return DeviceInfoService.stringify(obj)
     }

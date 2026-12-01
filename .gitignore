@@ -1,5 +1,6 @@
 # Generated / build
 WonderAssistant.xcodeproj/
+Vendor/
 WonderAssistant.xcworkspace/
 DerivedData/
 build/

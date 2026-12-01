@@ -62,8 +62,17 @@ targets:
         MARKETING_VERSION: "1.1"
         TARGETED_DEVICE_FAMILY: "1,2"
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+        SWIFT_OBJC_BRIDGING_HEADER: WonderAssistant/WonderAssistant-Bridging-Header.h
+        CLANG_ENABLE_OBJC_ARC: YES
+        HEADER_SEARCH_PATHS: $(inherited) $(SRCROOT)/Vendor/llama.xcframework/ios-arm64/llama.framework/Headers
+        OTHER_LDFLAGS: $(inherited) -lc++ -framework Accelerate -framework Metal
         CODE_SIGN_STYLE: Manual
         CODE_SIGN_IDENTITY: ""
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGNING_ALLOWED: NO
         DEVELOPMENT_TEAM: ""
+    dependencies:
+      - framework: Vendor/llama.xcframework
+        embed: true
+        codeSign: false
+        link: true

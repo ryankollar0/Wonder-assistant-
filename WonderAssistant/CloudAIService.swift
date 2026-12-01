@@ -93,8 +93,8 @@ final class CloudAIService {
     func cancel(_ id: String) { cancelId = id }
 
     func request(id: String, reqJSON: String) {
-        DispatchQueue.global(qos: .userInitiated).async {
-            self.run(id: id, reqJSON: reqJSON)
+        Task { [weak self] in
+            await self?.run(id: id, reqJSON: reqJSON)
         }
     }
 
@@ -108,7 +108,7 @@ final class CloudAIService {
         return "custom"
     }
 
-    private func run(id: String, reqJSON: String) {
+    private func run(id: String, reqJSON: String) async {
         func fail(_ error: String, _ msg: String) {
             onDone?(DeviceInfoService.stringify(["id": id, "ok": false, "error": error, "msg": msg]))
         }
@@ -147,6 +147,7 @@ final class CloudAIService {
 
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
+        req.timeoutInterval = 180
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         if anth {
             req.setValue(key, forHTTPHeaderField: "x-api-key")
@@ -157,31 +158,60 @@ final class CloudAIService {
         req.httpBody = try? JSONSerialization.data(withJSONObject: body)
 
         let t0 = Date()
-        var acc = ""
-        let sem = DispatchSemaphore(value: 0)
-        let task = URLSession.shared.dataTask(with: req) { data, resp, err in
-            defer { sem.signal() }
-            if self.cancelId == id { self.failDone(id, "cancel", "Cancelled."); return }
-            if let err = err { self.failDone(id, "fail", "I couldn’t reach the AI service."); return }
+        do {
+            let (bytes, resp) = try await URLSession.shared.bytes(for: req)
+            if cancelId == id { failDone(id, "cancel", "Cancelled."); return }
             let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-            let text = String(data: data ?? Data(), encoding: .utf8) ?? ""
             if code >= 400 {
-                let msg = self.friendly(code, text)
-                self.failDone(id, "http", msg)
+                var errBody = ""
+                for try await line in bytes.lines {
+                    errBody += line
+                    if errBody.count > 4000 { break }
+                }
+                failDone(id, "http", friendly(code, errBody))
                 return
             }
+            var acc = ""
             if stream {
-                acc = self.parseSSE(text, anthropic: anth) { piece in
-                    if !piece.isEmpty { self.onDelta?(id, piece) }
+                var raw = ""
+                var sawSSE = false
+                for try await line in bytes.lines {
+                    if Task.isCancelled || cancelId == id {
+                        failDone(id, "cancel", "Cancelled.")
+                        return
+                    }
+                    if line.contains("data:") { sawSSE = true }
+                    if sawSSE {
+                        if let piece = piece(from: line, anthropic: anth) {
+                            acc += piece
+                            onDelta?(id, piece)
+                        }
+                    } else if raw.count < 2_000_000 {
+                        raw += line
+                        raw += "\n"
+                    }
                 }
+                if !sawSSE { acc = parseOnce(raw, anthropic: anth) }
             } else {
-                acc = self.parseOnce(text, anthropic: anth)
+                var raw = ""
+                for try await line in bytes.lines {
+                    if Task.isCancelled || cancelId == id {
+                        failDone(id, "cancel", "Cancelled.")
+                        return
+                    }
+                    if raw.count < 2_000_000 {
+                        raw += line
+                        raw += "\n"
+                    }
+                }
+                acc = parseOnce(raw, anthropic: anth)
             }
             let ms = Int(Date().timeIntervalSince(t0) * 1000)
-            self.onDone?(DeviceInfoService.stringify(["id": id, "ok": true, "text": acc, "ms": ms, "tools": [] as [Any]]))
+            onDone?(DeviceInfoService.stringify(["id": id, "ok": true, "text": acc, "ms": ms, "tools": [] as [Any]]))
+        } catch {
+            if cancelId == id { failDone(id, "cancel", "Cancelled."); return }
+            failDone(id, "fail", "I couldn’t reach the AI service.")
         }
-        task.resume()
-        _ = sem.wait(timeout: .now() + 120)
     }
 
     private func failDone(_ id: String, _ error: String, _ msg: String) {
@@ -209,24 +239,22 @@ final class CloudAIService {
         return ""
     }
 
-    private func parseSSE(_ text: String, anthropic: Bool, onPiece: (String) -> Void) -> String {
-        var acc = ""
-        for line in text.split(separator: "\n", omittingEmptySubsequences: false) {
-            let s = String(line)
-            guard s.hasPrefix("data:") else { continue }
-            let data = s.dropFirst(5).trimmingCharacters(in: .whitespaces)
-            if data == "[DONE]" { continue }
-            guard let obj = try? JSONSerialization.jsonObject(with: Data(data.utf8)) as? [String: Any] else { continue }
-            var piece = ""
-            if anthropic {
-                if (obj["type"] as? String) == "content_block_delta",
-                   let delta = obj["delta"] as? [String: Any],
-                   let t = delta["text"] as? String { piece = t }
-            } else if let choices = obj["choices"] as? [[String: Any]],
-                      let delta = choices.first?["delta"] as? [String: Any],
-                      let t = delta["content"] as? String { piece = t }
-            if !piece.isEmpty { acc += piece; onPiece(piece) }
+    /// One SSE `data:` line. Nil for comments, `[DONE]`, and events with no text.
+    private func piece(from line: String, anthropic: Bool) -> String? {
+        let s = line.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard s.hasPrefix("data:") else { return nil }
+        let data = s.dropFirst(5).trimmingCharacters(in: .whitespaces)
+        if data.isEmpty || data == "[DONE]" { return nil }
+        guard let obj = try? JSONSerialization.jsonObject(with: Data(data.utf8)) as? [String: Any] else { return nil }
+        if anthropic {
+            if (obj["type"] as? String) == "content_block_delta",
+               let delta = obj["delta"] as? [String: Any],
+               let t = delta["text"] as? String, !t.isEmpty { return t }
+            return nil
         }
-        return acc
+        if let choices = obj["choices"] as? [[String: Any]],
+           let delta = choices.first?["delta"] as? [String: Any],
+           let t = delta["content"] as? String, !t.isEmpty { return t }
+        return nil
     }
 }

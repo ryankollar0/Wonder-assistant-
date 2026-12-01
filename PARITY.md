@@ -35,11 +35,11 @@ The iOS app now loads the **same WebView UI** (HTML, CSS, JS) as Android 2.13, p
 | On-device rule brain (maths, units, lists, memory, translations, small talk) | Yes | **Matched** (same `brain.js` / `mind.js`) |
 | Multi-turn context, conversation summaries | Yes | **Matched** |
 | Memory facts, suggestions, recall by topic; encrypted store | Tink + Keystore | **Matched** — same UI, sealed with Keychain (`PPVault`) |
-| Step-by-step reasoning (shown on request) | Cloud or Qwen3 thinking | **Matched** for cloud; on-device Qwen3 thinking needs llama.cpp (see models) |
+| Step-by-step reasoning (shown on request) | Cloud or Qwen3 thinking | **Matched** for cloud and for on-device Qwen3 (llama.cpp streams tokens, including `<think>` blocks the UI hides until you ask) |
 | Answers with sources / web grounding | Yes | **Matched** (cloud + web lookup, CORS permitting) |
 | Cloud presets: xAI Grok, OpenAI, Anthropic Claude, Gemini, OpenRouter, custom OpenAI-compatible; per-service keys; streaming; tools | Yes | **Matched** — keys only in the Keychain, never shipped |
 | Friendly key/error messages | Yes | **Matched** (same UI) |
-| Offline Qwen3 4B / 1.7B, Qwen2.5 1.5B / 0.5B, SmolVLM2 + mmproj; Wi-Fi download, resume, sha256 | Yes + llama.cpp generate | **Matched** for catalog, download, resume, sha256, delete. **Substituted** for *running* the model: inference is wired for a Mac-linked llama.cpp engine; until that engine is present the on-device rule brain and/or a cloud key answer instead, and the models card says so honestly |
+| Offline Qwen3 4B / 1.7B, Qwen2.5 1.5B / 0.5B, SmolVLM2 + mmproj; Wi-Fi download, resume, sha256 | Yes + llama.cpp generate | **Matched** for catalog, download, resume, sha256, delete, and on-device text generation. llama.cpp streams tokens from the downloaded Qwen chat models. **Substituted** for offline vision: SmolVLM2 still needs a cloud key |
 | Camera “what am I looking at?” | Cloud vision or SmolVLM2 | **Matched** — camera / photo library + cloud vision (offline vision same caveat as models) |
 | “Explain my screen” | Screenshot + vision | **Substituted** — iOS does not let an app capture other apps’ screens. Offers a photo of this screen or a photo you pick, and explains why |
 
@@ -84,5 +84,5 @@ No API key is shipped in either build.
 46 feature rows across the tables above:
 
 - **Matched: 27** — same UI, conversation brain, talk-back, memory (Keychain), cloud providers including Claude, contacts, calendar, reminders, timers/alarms, flashlight, clipboard, camera/photo, URL hand-offs, sha-checked model catalog/downloads
-- **Substituted: 13** — Siri “Hey Siri, ask Wonder …” instead of an always-on wake word; Shortcuts hand-off instead of flipping system settings; volume/brightness hints; system voices instead of clip-voice studio; sideload IPA updates; photo-of-this-screen instead of capturing other apps; llama.cpp *generate* pending a Mac-linked engine (downloads already work); IMAP mail sort not in 1.1
+- **Substituted: 13** — Siri “Hey Siri, ask Wonder …” instead of an always-on wake word; Shortcuts hand-off instead of flipping system settings; volume/brightness hints; system voices instead of clip-voice studio; sideload IPA updates; photo-of-this-screen instead of capturing other apps; offline vision (SmolVLM2) still needs a cloud key; IMAP mail sort not in 1.1
 - **Impossible: 6** — reading the notification shade, accessibility control of other apps, Autopilot driving other apps, installing Android APKs, a draw-over-apps bubble / keep-alive foreground service, and always-on background microphone wake-word. Each is explained in the in-app “On this iPhone” card; there are no dead buttons

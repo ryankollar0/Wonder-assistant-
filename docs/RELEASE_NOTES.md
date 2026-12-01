@@ -11,7 +11,7 @@ See `docs/SIDELOAD.md` for step-by-step install and the 7-day refresh. See `PARI
 - Shortcuts hand-off (`shortcuts://run-shortcut?name=`) as the closest stand-in for settings toggles
 - Siri App Intent: **Hey Siri, ask Wonder …** as the wake-word substitute
 - Cloud providers including xAI Grok, OpenAI, Anthropic Claude, Gemini, OpenRouter, and a custom OpenAI-compatible endpoint. Keys live in the Keychain only. No API key is shipped
-- Offline model catalog matches Android (Qwen3 1.7B / 4B, Qwen2.5 1.5B / 0.5B, SmolVLM2 256M) with resume and sha256-checked downloads. On-device generate still needs a Mac-linked llama.cpp engine; until then the app stays on the JS brain and optional cloud
+- Offline model catalog matches Android (Qwen3 1.7B / 4B, Qwen2.5 1.5B / 0.5B, SmolVLM2 256M) with resume and sha256-checked downloads. Downloaded Qwen chat models generate on the device with llama.cpp and stream tokens as they are produced. Cloud answers also stream token by token. Offline vision still uses a cloud key when you add one
 - Honest in-app “On this iPhone” card for things Apple forbids (other apps, system settings, notification shade, always-on wake word). No broken buttons
 - Bundle id `com.kollar.wonderassistant`, version **1.1**, build **2**, minimum iOS 16
 - GitHub Actions produces `WonderAssistant-1.1-unsigned.ipa` and tags `ios-v1.1`, with packaging checks (bundle id, `WebApp/index.html`, `Assets.car`) and tag recreate

@@ -19,6 +19,6 @@ Make the native iOS app match Android Wonder Assistant 2.13 feature-for-feature 
 ## Notes
 - Android 2.13 lives in /workspace/phonepilot, versionCode 24
 - Never ship an API key. Sealed keys go in the Keychain.
-- llama.cpp inference: sha-checked downloads in 1.1; on-device generate documented as Mac-build follow-up (engine: pending-llamacpp)
+- llama.cpp b12900 xcframework is fetched by the IPA workflow and linked for Qwen chat generation. Cloud SSE streams token by token. Offline vision stays pending.
 - Nothing was pushed. Fourfold Fury was not touched.
 - Needs a Mac: xcodegen + xcodebuild unsigned IPA, real-device permission prompts, linking llama.cpp if on-device generate is wanted, App Intent phrase syntax check on Xcode
