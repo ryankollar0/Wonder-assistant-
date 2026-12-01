@@ -8,26 +8,40 @@ struct AskWonderIntent: AppIntent {
     static var openAppWhenRun: Bool = true
 
     @Parameter(title: "Question")
-    var question: String
+    var question: String?
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        await MainActor.run {
-            PilotNativeHost.shared.pendingHeard = question
+        let heard = question?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !heard.isEmpty {
+            await MainActor.run {
+                PilotNativeHost.shared.pendingHeard = heard
+            }
         }
         return .result(dialog: "Opening Wonder Assistant to handle that.")
+    }
+}
+
+/// Opens Wonder. Phrases cannot take a free-form String: Xcode 26 only allows AppEntity or AppEnum
+/// parameters inside an App Shortcut utterance, and a bare “Hey Wonder” phrase is rejected because
+/// every utterance must include the application name once. Siri hears “Ask Wonder Assistant”.
+struct OpenWonderIntent: AppIntent {
+    static var title: LocalizedStringResource = "Open Wonder"
+    static var description = IntentDescription("Open Wonder Assistant.")
+    static var openAppWhenRun: Bool = true
+
+    func perform() async throws -> some IntentResult {
+        return .result()
     }
 }
 
 struct WonderAppShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
-            intent: AskWonderIntent(),
+            intent: OpenWonderIntent(),
             phrases: [
-                // Xcode 26 rejects a bare “Hey Wonder” phrase: each utterance needs ${applicationName} once.
-                // Siri hears “Ask Wonder Assistant …” because that is the app’s display name.
-                "Ask \(.applicationName) \(\.$question)",
-                "Tell \(.applicationName) \(\.$question)",
-                "Ask \(.applicationName) to \(\.$question)"
+                "Ask \(.applicationName)",
+                "Open \(.applicationName)",
+                "Talk to \(.applicationName)"
             ],
             shortTitle: "Ask Wonder",
             systemImageName: "waveform"
