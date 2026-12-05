@@ -4,8 +4,8 @@ A real iPhone app you install with a **free Apple ID** using AltStore or Sideloa
 
 - **Bundle id:** `com.kollar.wonderassistant`
 - **Display name:** Wonder Assistant
-- **Version:** 1.1 (build 2). Android parity: 2.13 (versionCode 24)
-- **Minimum iOS:** 16
+- **Version:** 1.2 (build 3). Android parity: 2.13 (versionCode 24)
+- **Minimum iOS:** 15.0 (iPhone 6s, 6s Plus, SE 1st gen, 7, 7 Plus, and newer)
 - **Suggested GitHub repo for the Mac cloud build:** `ryankollar0/wonder-assistant-ios`
 
 The feature-by-feature matrix versus Android 2.13 is in **[PARITY.md](PARITY.md)**. This tree is self-contained. It does **not** change the Android app, the Safari Home Screen web app source in `/workspace/wonder-ios`, or the Fourfold Fury repo.
@@ -30,7 +30,7 @@ No API key is shipped. If you add a cloud key, it stays encrypted on the device 
 
 ## Install on an iPhone
 
-1. Have GitHub Actions (`.github/workflows/build-ipa.yml`) build `WonderAssistant-1.1-unsigned.ipa` on `macos-latest`, or build it yourself on a Mac (below).
+1. Have GitHub Actions (`.github/workflows/build-ipa.yml`) build `WonderAssistant-1.2-unsigned.ipa` on `macos-latest`, or build it yourself on a Mac (below).
 2. Sideload that IPA with a free Apple ID. Step-by-step: **[docs/SIDELOAD.md](docs/SIDELOAD.md)**.
 3. Refresh the signing at least every **7 days**.
 
@@ -45,7 +45,7 @@ xcodebuild -project WonderAssistant.xcodeproj -scheme WonderAssistant \
   -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
   -derivedDataPath build/DerivedData \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
-# then zip Payload/Wonder Assistant.app as WonderAssistant-1.1-unsigned.ipa
+# then zip Payload/Wonder Assistant.app as WonderAssistant-1.2-unsigned.ipa
 ```
 
 Do not add a signing certificate or provisioning profile to this repo.

@@ -9,7 +9,7 @@
     } catch (e) { return false; }
   }
   if (!hasWonder()) {
-    root.WonderNative = { available: false, version: '1.1' };
+    root.WonderNative = { available: false, version: '1.2' };
     return;
   }
 
@@ -38,7 +38,7 @@
     open: function (k, v) { return call('_vaultOpen', [String(k), String(v)]); }
   };
 
-  root.WonderNative = { available: true, version: '1.1', parity: '2.13' };
+  root.WonderNative = { available: true, version: '1.2', parity: '2.13' };
 
   function tweak() {
     try { root.document.documentElement.classList.add('standalone', 'wonder-native', 'wonder-ios'); } catch (e) {}

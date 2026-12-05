@@ -24,4 +24,9 @@ fi
 rm -rf "$SRC"/*/dSYMs
 rm -rf "$DEST"
 mv "$SRC" "$DEST"
+# Xcode rejects an xcframework whose Info.plist still names deleted dSYMs.
+PLIST="$DEST/Info.plist"
+for i in 0 1 2 3 4; do
+  /usr/libexec/PlistBuddy -c "Delete :AvailableLibraries:${i}:DebugSymbolsPath" "$PLIST" 2>/dev/null || true
+done
 echo "Installed $DEST"

@@ -1,6 +1,6 @@
 {
   "name": "wonder-assistant-ios-native",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Wonder Assistant native iPhone app 1.1 (Android 2.13 parity) \u2014 Playwright tests for the bundled web layer, plus tooling. The Xcode project is generated from project.yml.",
   "scripts": {

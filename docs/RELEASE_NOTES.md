@@ -1,3 +1,16 @@
+# Wonder Assistant for iPhone 1.2
+
+Native iPhone app for **iOS 15.0 and later**: iPhone 6s, 6s Plus, SE (1st generation), 7, 7 Plus, and every newer iPhone. This IPA is **unsigned**. Install it with a **free Apple ID** using AltStore or Sideloadly.
+
+## What’s in this build
+
+- Same Android 2.13 UI as 1.1, with safe areas for the notch and Dynamic Island and a layout that fits a 4-inch SE through Pro Max
+- Cloud answers stream token by token instead of waiting for the full reply
+- On-device Qwen chat (llama.cpp) runs on iOS 16.4 or later. iOS 15 phones keep the built-in brain and an optional cloud key
+- Siri “Ask Wonder Assistant” needs iOS 16. On iOS 15, use the mic
+- Bundle id `com.kollar.wonderassistant`, version **1.2**, build **3**, minimum iOS **15.0**
+- GitHub Actions produces `WonderAssistant-1.2-unsigned.ipa` and the `ios-v1.2` release. The `ios-v1.1` release is unchanged
+
 # Wonder Assistant for iPhone 1.1
 
 Native iPhone app (WKWebView shell around the **Android 2.13** web UI). This IPA is **unsigned**. Install it with a **free Apple ID** using [AltStore](https://altstore.io/) or [Sideloadly](https://sideloadly.io/). Those tools sign it on your computer.

@@ -74,7 +74,7 @@ final class PilotNativeHost: NSObject, UIImagePickerControllerDelegate, UINaviga
 
         case "status":
             return patchedStatus()
-        case "version": return "1.1"
+        case "version": return "1.2"
         case "usage": return "null"
         case "apps": return "[]"
         case "contacts": return ContactsService.listJSON()
@@ -245,7 +245,7 @@ final class PilotNativeHost: NSObject, UIImagePickerControllerDelegate, UINaviga
 
         case "updateState":
             return DeviceInfoService.stringify([
-                "current": "1.1", "currentCode": 2, "auto": false, "state": "sideload",
+                "current": "1.2", "currentCode": 3, "auto": false, "state": "sideload",
                 "detail": "This iPhone app is sideloaded. Download a new IPA and refresh it in AltStore or Sideloadly."
             ])
         case "checkUpdate":
@@ -253,8 +253,8 @@ final class PilotNativeHost: NSObject, UIImagePickerControllerDelegate, UINaviga
             return NSNull()
         case "setAutoUpdate", "allowInstalls", "setUpdateBase": return false
 
-        case "healthCheck", "diagSummary": return "{\"ok\":true,\"notes\":\"iOS 1.1 parity build\"}"
-        case "diagReport": return "Wonder Assistant iOS 1.1\n"
+        case "healthCheck", "diagSummary": return "{\"ok\":true,\"notes\":\"iOS 1.2, minimum iOS 15\"}"
+        case "diagReport": return "Wonder Assistant iOS 1.2\n"
         case "diagClear", "diagCrashTest", "healthNet": return NSNull()
 
         case "navState":

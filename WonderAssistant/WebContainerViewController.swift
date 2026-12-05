@@ -42,7 +42,7 @@ final class WebContainerViewController: UIViewController, WKUIDelegate, WKNaviga
         let startup = WKUserScript(
             source: """
             window.__WONDER_NATIVE__ = true;
-            window.__WONDER_NATIVE_VERSION__ = "1.1";
+            window.__WONDER_NATIVE_VERSION__ = "1.2";
             """,
             injectionTime: .atDocumentStart,
             forMainFrameOnly: true

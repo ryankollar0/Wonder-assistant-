@@ -11,7 +11,7 @@ async function installBridge(page) {
       window.__pilotCalls.push({ name: req.name, args: req.args });
       let v = null;
       const name = req.name;
-      if (name === 'version') v = '1.1';
+      if (name === 'version') v = '1.2';
       else if (name === 'status') {
         v = JSON.stringify({
           battery: { pct: 80, charging: false, status: 3, plugged: 0, health: 2 },
@@ -83,7 +83,7 @@ test.describe('iOS PilotNative prompt bridge', () => {
       calls: (window.__pilotCalls || []).map((c) => c.name)
     }));
     expect(info.avail).toBeTruthy();
-    expect(info.ver).toBe('1.1');
+    expect(info.ver).toBe('1.2');
     expect(info.demo).toBeFalsy();
     expect(info.calls).toContain('status');
     await page.locator('nav.tabs button[data-tab=setup]').click();

@@ -9,7 +9,7 @@
     } catch (e) { return false; }
   }
   if (!hasWonder()) {
-    root.WonderNative = { available: false, version: '1.1' };
+    root.WonderNative = { available: false, version: '1.2' };
     return;
   }
 
@@ -38,7 +38,7 @@
     open: function (k, v) { return call('_vaultOpen', [String(k), String(v)]); }
   };
 
-  root.WonderNative = { available: true, version: '1.1', parity: '2.13' };
+  root.WonderNative = { available: true, version: '1.2', parity: '2.13' };
 
   function tweak() {
     try { root.document.documentElement.classList.add('standalone', 'wonder-native', 'wonder-ios'); } catch (e) {}
@@ -51,7 +51,7 @@
         '<p class="muted small">This is the same Wonder Assistant you know from Android, running as a real iPhone app. A few things Apple does not allow — I will never pretend a broken button works.</p>' +
         '<ul>' +
         '<li><b>No control of other apps or system settings.</b> I cannot flip Wi-Fi, Focus, brightness of the whole phone, or tap inside another app. I can hand off a Siri Shortcut you already made, or walk you through it.</li>' +
-        '<li><b>No always-on wake word.</b> Say <b>“Hey Siri, ask Wonder …”</b>, tap the mic, or keep talking while this app is open.</li>' +
+        '<li><b>No always-on wake word.</b> On iOS 16 or later, say <b>“Hey Siri, ask Wonder Assistant”</b>. On every iPhone, tap the mic or keep talking while this app is open.</li>' +
         '<li><b>I cannot read your notifications</b> or another app’s screen.</li>' +
         '<li>Timers and reminders use <b>local notifications</b> and the Reminders app, so they can still fire after you leave (allow notifications when asked).</li>' +
         '<li>Refresh this app in <b>AltStore or Sideloadly</b> at least every 7 days so the free Apple ID signature stays valid.</li>' +

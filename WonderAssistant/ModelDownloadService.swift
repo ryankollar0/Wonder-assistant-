@@ -88,11 +88,14 @@ final class ModelDownloadService: NSObject, URLSessionDownloadDelegate {
             }
             if m.id == activeId { row["active"] = true }
             if isPresent(m.id) {
-                if m.kind == "chat" {
+                if m.kind == "chat" && LlamaEngine.supported {
                     row["engine"] = "llama.cpp"
+                } else if m.kind == "chat" {
+                    row["engine"] = "pending-llamacpp"
+                    row["engineNote"] = "This iPhone is on iOS 15, so the on-device model file stays downloaded but isn't run. iOS 16.4 or later can run it. A cloud key still works."
                 } else {
                     row["engine"] = "pending-llamacpp"
-                    row["engineNote"] = "Text models run on this iPhone with llama.cpp. Offline vision still needs a cloud key."
+                    row["engineNote"] = "Text models run on iOS 16.4 or later with llama.cpp. Offline vision still needs a cloud key."
                 }
             }
             models.append(row)
@@ -103,9 +106,10 @@ final class ModelDownloadService: NSObject, URLSessionDownloadDelegate {
             "recommended": recommended,
             "ram": ram,
             "busy": !tasks.isEmpty,
-            "engine": "llama.cpp",
-            "lib": true,
-            "inferReady": true
+            "engine": LlamaEngine.supported ? "llama.cpp" : "pending-llamacpp",
+            "lib": LlamaEngine.supported,
+            "libErr": LlamaEngine.supported ? "" : "On-device generation needs iOS 16.4 or later.",
+            "inferReady": LlamaEngine.supported
         ]
         return DeviceInfoService.stringify(obj)
     }

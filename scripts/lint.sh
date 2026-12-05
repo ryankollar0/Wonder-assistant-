@@ -260,16 +260,16 @@ for name in required_swift:
         fail(f"missing {name}")
 
 workflow = (root / ".github/workflows/build-ipa.yml").read_text()
-for needle in ["WonderAssistant-1.1-unsigned.ipa", "ios-v1.1", "CODE_SIGNING_ALLOWED=NO", "xcodegen", "macos-latest", "WebApp/index.html", "Assets.car", "com.kollar.wonderassistant"]:
+for needle in ["WonderAssistant-1.2-unsigned.ipa", "ios-v1.2", "MinimumOSVersion", "CODE_SIGNING_ALLOWED=NO", "xcodegen", "macos-latest", "WebApp/index.html", "Assets.car", "com.kollar.wonderassistant"]:
     if needle not in workflow:
         fail(f"workflow missing {needle!r}")
 ok("workflow mentions unsigned IPA, ios-v1.1, packaging checks, xcodegen")
 
 proj_text = (root / "project.yml").read_text()
-if 'MARKETING_VERSION: "1.1"' not in proj_text or "CURRENT_PROJECT_VERSION: 2" not in proj_text:
-    fail("project.yml is not version 1.1 / build 2")
+if 'MARKETING_VERSION: "1.2"' not in proj_text or "CURRENT_PROJECT_VERSION: 3" not in proj_text or 'iOS: "15.0"' not in proj_text:
+    fail("project.yml is not version 1.2 / build 3 / iOS 15.0")
 else:
-    ok("project.yml version 1.1 build 2")
+    ok("project.yml version 1.2 build 3, iOS 15.0")
 
 if errors:
     print(f"\n{len(errors)} lint error(s)")

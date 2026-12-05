@@ -1,4 +1,4 @@
-# Build an unsigned IPA on a Mac runner and attach it to the ios-v1.1 GitHub release.
+# Build an unsigned IPA on a Mac runner and attach it to the ios-v1.2 GitHub release.
 # AltStore / Sideloadly re-sign the IPA with a free Apple ID. This workflow never
 # uses a certificate, provisioning profile, keystore, or API key.
 name: Build unsigned IPA
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       create_release:
-        description: 'Attach the IPA to the ios-v1.1 GitHub release'
+        description: 'Attach the IPA to the ios-v1.2 GitHub release'
         type: boolean
         default: true
 
@@ -55,7 +55,7 @@ jobs:
             DEVELOPMENT_TEAM= \
             build
 
-      - name: Package WonderAssistant-1.1-unsigned.ipa
+      - name: Package WonderAssistant-1.2-unsigned.ipa
         run: |
           set -euo pipefail
           APP=$(find build/DerivedData/Build/Products/Release-iphoneos -name '*.app' -maxdepth 1 | head -n 1)
@@ -84,23 +84,28 @@ jobs:
             find Payload -maxdepth 3 -print >&2
             exit 1
           fi
+          MIN=$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$BUNDLE/Info.plist")
+          if [[ "$MIN" != "15.0" ]]; then
+            echo "Unexpected MinimumOSVersion: $MIN" >&2
+            exit 1
+          fi
           # A zip with a Payload/ folder and a .ipa suffix is what AltStore and Sideloadly expect.
-          rm -f WonderAssistant-1.1-unsigned.ipa
-          zip -r WonderAssistant-1.1-unsigned.ipa Payload
-          shasum -a 256 WonderAssistant-1.1-unsigned.ipa | tee WonderAssistant-1.1-unsigned.ipa.sha256
-          ls -lh WonderAssistant-1.1-unsigned.ipa
+          rm -f WonderAssistant-1.2-unsigned.ipa
+          zip -r WonderAssistant-1.2-unsigned.ipa Payload
+          shasum -a 256 WonderAssistant-1.2-unsigned.ipa | tee WonderAssistant-1.2-unsigned.ipa.sha256
+          ls -lh WonderAssistant-1.2-unsigned.ipa
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
           name: WonderAssistant-1.0-unsigned
           path: |
-            WonderAssistant-1.1-unsigned.ipa
-            WonderAssistant-1.1-unsigned.ipa.sha256
+            WonderAssistant-1.2-unsigned.ipa
+            WonderAssistant-1.2-unsigned.ipa.sha256
           if-no-files-found: error
           retention-days: 30
 
-      - name: Attach IPA to GitHub release ios-v1.1
+      - name: Attach IPA to GitHub release ios-v1.2
         if: >-
           (github.event_name == 'workflow_dispatch' && github.event.inputs.create_release != 'false') ||
           startsWith(github.ref, 'refs/tags/ios-v') ||
@@ -109,7 +114,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          TAG=ios-v1.1
+          TAG=ios-v1.2
           NOTES="$(cat docs/RELEASE_NOTES.md)"
           SHA="${{ github.sha }}"
           # Upload in place when this commit already owns the release. Otherwise
@@ -119,16 +124,16 @@ jobs:
             CURRENT="$(gh release view "$TAG" --json targetCommitish --jq .targetCommitish)"
           fi
           if [[ "$CURRENT" == "$SHA" ]]; then
-            gh release upload "$TAG" WonderAssistant-1.1-unsigned.ipa WonderAssistant-1.1-unsigned.ipa.sha256 --clobber
+            gh release upload "$TAG" WonderAssistant-1.2-unsigned.ipa WonderAssistant-1.2-unsigned.ipa.sha256 --clobber
             echo "Updated existing $TAG release assets."
           else
             if [[ -n "$CURRENT" ]]; then
               gh release delete "$TAG" --yes --cleanup-tag
             fi
             gh release create "$TAG" \
-              WonderAssistant-1.1-unsigned.ipa \
-              WonderAssistant-1.1-unsigned.ipa.sha256 \
-              --title "Wonder Assistant for iPhone 1.1" \
+              WonderAssistant-1.2-unsigned.ipa \
+              WonderAssistant-1.2-unsigned.ipa.sha256 \
+              --title "Wonder Assistant for iPhone 1.2" \
               --notes "$NOTES" \
               --target "$SHA"
             echo "Created $TAG release at $SHA."

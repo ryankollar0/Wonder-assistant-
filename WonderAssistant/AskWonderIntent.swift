@@ -2,6 +2,8 @@ import AppIntents
 import Foundation
 
 /// “Hey Siri, ask Wonder …” — the closest legal substitute for an always-on wake word.
+/// App Intents require iOS 16, so these types stay out of the iOS 15 launch path.
+@available(iOS 16.0, *)
 struct AskWonderIntent: AppIntent {
     static var title: LocalizedStringResource = "Ask Wonder"
     static var description = IntentDescription("Ask Wonder Assistant a question or give it a command.")
@@ -24,6 +26,7 @@ struct AskWonderIntent: AppIntent {
 /// Opens Wonder. Phrases cannot take a free-form String: Xcode 26 only allows AppEntity or AppEnum
 /// parameters inside an App Shortcut utterance, and a bare “Hey Wonder” phrase is rejected because
 /// every utterance must include the application name once. Siri hears “Ask Wonder Assistant”.
+@available(iOS 16.0, *)
 struct OpenWonderIntent: AppIntent {
     static var title: LocalizedStringResource = "Open Wonder"
     static var description = IntentDescription("Open Wonder Assistant.")
@@ -34,6 +37,7 @@ struct OpenWonderIntent: AppIntent {
     }
 }
 
+@available(iOS 16.0, *)
 struct WonderAppShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(

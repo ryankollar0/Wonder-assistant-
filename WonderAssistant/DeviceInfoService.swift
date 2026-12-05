@@ -2,6 +2,9 @@ import Foundation
 import UIKit
 import Network
 
+@_silgen_name("os_proc_available_memory")
+private func wonderAvailableMemory() -> UInt
+
 /// Battery, storage, memory, CPU, network and screen facts that iOS actually exposes.
 final class DeviceInfoService {
     static let shared = DeviceInfoService()
@@ -91,10 +94,8 @@ final class DeviceInfoService {
 
     func memory() -> [String: Any] {
         let total = Int64(ProcessInfo.processInfo.physicalMemory)
-        var avail: Int64 = total / 3
-        if #available(iOS 16.0, *) {
-            // os_proc_available_memory is in os.lib
-        }
+        // os_proc_available_memory is iOS 13+, so it is safe on the iOS 15 deployment target.
+        let avail = Int64(wonderAvailableMemory())
         return ["total": total, "avail": avail, "low": ProcessInfo.processInfo.isLowPowerModeEnabled]
     }
 
